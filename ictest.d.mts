@@ -1,6 +1,6 @@
 /**
  * @file ictest.d.mts
- * @description Types for the module entry point ( import { it, assert } from 'ictest' ),
+ * @description Types for the module entry point ( import { it, assert } from '@iiic/ictest' ),
  * all declarations live in ictest.globals.d.ts
  * @version 1.0.0
  * @license CC-BY-SA-4.0

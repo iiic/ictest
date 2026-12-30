@@ -1,15 +1,15 @@
 # AGENTS.md
 
 ## What this project is
-Small runtime for unit tests, the same tests run in Node.js and in a browser. Published as npm package `ictest`, it is
-a development dependency for StyleSwitch, Dialogic, textAnalytic and other projects.
+Small runtime for unit tests, the same tests run in Node.js and in a browser. Published as npm package `@iiic/ictest`,
+it is a development dependency for StyleSwitch, Dialogic, textAnalytic and other projects.
 
 ## Architecture & Key Paths
 - `ictest.mjs` the whole runtime. `IctestInternal` contains results, groups and output into console, `Ictest` contains public functions.
   Exported functions belong to one shared instance, own instance ( `new Ictest()` ) has separate groups, hooks and results.
 - `ictest.globals.d.ts` TypeScript annotations ( Types, Classes ). Names of types start with `Ictest`, because namespaces `Types`
   and `Classes` are shared with the project which uses this package.
-- `ictest.d.mts` types for `import … from 'ictest'`.
+- `ictest.d.mts` types for `import … from '@iiic/ictest'`.
 - `ictest.spec.mjs` unit tests ( Node with jsdom and browser ). Failures are tested in own instance by function `runSeparately()`.
 - `tests-runner.html` HTML file used for run tests in Browser.
 - `.github/workflows/checks.yml` GitHub Actions: unit tests ( Node 22, 24, 26 ), browser tests ( Chromium ), syntax check, types,

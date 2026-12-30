@@ -1,5 +1,5 @@
 {
-	"name": "ictest",
+	"name": "@iiic/ictest",
 	"version": "1.0.0",
 	"description": "Small runtime for unit tests, the same tests run in Node.js and in a browser. Pure JavaScript without dependencies.",
 	"keywords": [
@@ -44,6 +44,9 @@
 		"ictest.d.mts",
 		"ictest.globals.d.ts"
 	],
+	"publishConfig": {
+		"access": "public"
+	},
 	"scripts": {
 		"test": "node --test ictest.spec.mjs",
 		"test:browser": "node .github/scripts/browser-tests.mjs",

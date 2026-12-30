@@ -24,13 +24,13 @@ First version as a separate npm package. Until now [StyleSwitch](https://github.
 ## Quick start
 
 ```bash
-npm install --save-dev ictest
+npm install --save-dev @iiic/ictest
 ```
 
 Write some tests, for example into file `example.spec.mjs`:
 
 ```js
-import { group, it, assert } from 'ictest'
+import { group, it, assert } from '@iiic/ictest'
 
 await group( 'Numbers', async () =>
 {
@@ -67,16 +67,16 @@ Exit code is the number of failed tests ( 255 at most ), so `npm test` or GitHub
 
 ### Run tests in a browser
 
-The same file, only the browser has to know where `ictest` is:
+The same file, only the browser has to know where `@iiic/ictest` is:
 
 ```html
 <script type="importmap">
 	{
 		"imports": {
-			"ictest": "./node_modules/ictest/ictest.mjs?v=1.0.0"
+			"@iiic/ictest": "./node_modules/@iiic/ictest/ictest.mjs?v=1.0.0"
 		},
 		"integrity": {
-			"./node_modules/ictest/ictest.mjs?v=1.0.0": "sha256-83JLaVKz4kffXl70RN5KT5Mr8R7RBT9IS9tY+3UJY94="
+			"./node_modules/@iiic/ictest/ictest.mjs?v=1.0.0": "sha256-83JLaVKz4kffXl70RN5KT5Mr8R7RBT9IS9tY+3UJY94="
 		}
 	}
 </script>
@@ -103,7 +103,7 @@ Results are written into the console of the browser ( F12 ). To see them directl
 ## Groups and hooks
 
 ```js
-import { afterEach, assert, beforeEach, group, groupClosed, it } from 'ictest'
+import { afterEach, assert, beforeEach, group, groupClosed, it } from '@iiic/ictest'
 
 const items = new Set()
 
@@ -170,7 +170,7 @@ const results = await page.evaluate( () => window.ictestResults )
 If you need separate groups, hooks and results, create your own instance:
 
 ```js
-import { Ictest } from 'ictest'
+import { Ictest } from '@iiic/ictest'
 
 const { group, it, assert, results } = new Ictest()
 ```
@@ -229,9 +229,9 @@ git config core.hooksPath .githooks
 
 ### Services:
 
-Unpkg: https://unpkg.com/ictest
+Unpkg: https://unpkg.com/@iiic/ictest
 
-NPM: https://www.npmjs.com/package/ictest
+NPM: https://www.npmjs.com/package/@iiic/ictest
 
 ### Used technologies:
 

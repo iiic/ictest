@@ -23,7 +23,7 @@ const VERSION_CHARS = 'abcdefghijklmnopqrstuvwxyz0123456789.-'
 const PATH_END_CHARS = [ '?', '#', '"', '\'', '&', ' ', '`', '<', ')' ]
 
 /** Examples for other projects use path to the installed package, here it is the root folder */
-const OWN_PACKAGE_PATH = './node_modules/ictest/'
+const OWN_PACKAGE_PATH = './node_modules/@iiic/ictest/'
 
 /** Line in README.md with hash of the important file, but without its path */
 const MAIN_FILE_HASH_MARKER = '- integrity check:'

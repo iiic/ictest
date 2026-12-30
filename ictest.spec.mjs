@@ -16,7 +16,7 @@ if ( IS_NODE ) { // If this is an npm console command
 	}
 }
 
-const runtime = await import( 'ictest' ) // package can import itself by its name, browser finds it in the import map
+const runtime = await import( '@iiic/ictest' ) // package can import itself by its name, browser finds it in import map
 const { Ictest, applySettings, clearSettings, group, groupClosed, it, beforeEach, afterEach, assert, expect, equal, toBeDefined,
 	toBeInstanceOf, hasReadOnlyProperty, toThrow, not, toBeNullOr } = runtime
 
@@ -550,7 +550,7 @@ if ( IS_NODE ) {
 		const runInNewProcess = ( testCode ) => spawnSync( process.execPath, [
 			'--input-type=module',
 			'--eval',
-			`import { group, it, assert } from ${ JSON.stringify( import.meta.resolve( 'ictest' ) ) }\n${ testCode }`,
+			`import { group, it, assert } from ${ JSON.stringify( import.meta.resolve( '@iiic/ictest' ) ) }\n${ testCode }`,
 		], { encoding: 'utf8' } )
 
 		await it( 'Passed tests end with zero', async () =>
