@@ -1,0 +1,60 @@
+{
+	"name": "ictest",
+	"version": "1.0.0",
+	"description": "Small runtime for unit tests, the same tests run in Node.js and in a browser. Pure JavaScript without dependencies.",
+	"keywords": [
+		"test",
+		"testing",
+		"unit-test",
+		"unit-testing",
+		"test-runner",
+		"assert",
+		"assertions",
+		"browser",
+		"nodejs",
+		"vanilla",
+		"vanilla-js",
+		"javascript",
+		"ecmascript",
+		"js",
+		"mjs"
+	],
+	"homepage": "https://github.com/iiic/ictest#readme",
+	"bugs": {
+		"url": "https://github.com/iiic/ictest/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/iiic/ictest.git"
+	},
+	"license": "CC-BY-SA-4.0",
+	"author": "ic <ic.czech+npmjs@gmail.com> (https://iiic.dev/#npmjs)",
+	"type": "module",
+	"main": "./ictest.mjs",
+	"types": "./ictest.d.mts",
+	"exports": {
+		".": {
+			"types": "./ictest.d.mts",
+			"default": "./ictest.mjs"
+		},
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"ictest.mjs",
+		"ictest.d.mts",
+		"ictest.globals.d.ts"
+	],
+	"scripts": {
+		"test": "node --test ictest.spec.mjs",
+		"test:browser": "node .github/scripts/browser-tests.mjs",
+		"check:integrity": "node .github/scripts/check-integrity.mjs",
+		"check:types": "tsc -p tsconfig.types.json",
+		"prepublishOnly": "npm test && npm run check:integrity && npm run check:types"
+	},
+	"devDependencies": {
+		"console-filter-js": "1.1.0",
+		"jsdom": "^30.0.1",
+		"playwright": "^1.63.0",
+		"typescript": "^7.0.2"
+	}
+}
